@@ -1,0 +1,12 @@
+name = "signal-lab-btc-eth"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+
+# Check markets every five minutes, signal ONLY on newly closed candles.
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Replace with your own Cloudflare KV namespace ID before deploy.
+[[kv_namespaces]]
+binding = "SIGNAL_STATE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
